@@ -693,15 +693,30 @@
       }
     }
 
-    // These destinations come from the EmailArray API. Validate their
-    // hostname against your actual approved webmail hosts on the server.
-    // This checks basic URL structure only; it is NOT a host allowlist.
+    // The webmail host comes from the EmailArray API and is dynamic — a mailbox
+    // is relayed to whichever server it lives on — so this is a suffix allowlist
+    // of the provider's own domains rather than one fixed host. It stops the
+    // password form from ever being pointed at a host outside these domains,
+    // even if the API response were tampered with. Thexyz classic webmail is
+    // webmail.thexyz.com, the newer (Open-Xchange) one is mail.thexyz.com, and
+    // classic EmailArray servers sit under emailarray.com. If a real login ever
+    // fails here, add the parent domain of the host it was trying to reach.
+    var RELAY_DOMAINS = ['thexyz.com', 'emailarray.com'];
+
+    function hostAllowed(hostname) {
+      hostname = String(hostname).toLowerCase();
+      return RELAY_DOMAINS.some(function (d) {
+        return hostname === d || hostname.slice(-(d.length + 1)) === '.' + d;
+      });
+    }
+
     function relayDestination(hostAndPath) {
       if (typeof hostAndPath !== 'string' || !hostAndPath.trim()) return null;
       try {
         var parsed = new URL('https://' + hostAndPath);
         if (parsed.protocol !== 'https:' || !parsed.hostname ||
             parsed.username || parsed.password || parsed.hash) return null;
+        if (!hostAllowed(parsed.hostname)) return null;
         return parsed.href;
       } catch (e) {
         return null;
