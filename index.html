@@ -122,50 +122,54 @@
       display: none;
       color: #fff;
       padding: 48px 40px;
-      /* The navy band from the main site, carrying the reversed swimmer.
-         No photo: the gradient and the mark do the work. */
-      background:
-        linear-gradient(160deg, var(--lq-navy) 0%, var(--lq-navy-deep) 100%);
+      text-align: center;
+      /* The pier panorama, under a navy wash for legibility. webp is preferred
+         with a jpg fallback; browsers with no image-set() take the jpg line,
+         and if the photo fails entirely the navy ground still shows. */
+      background-color: var(--lq-navy);
+      background-image:
+        linear-gradient(155deg, rgba(8, 42, 101, .52), rgba(5, 27, 68, .80)),
+        url("assets/img/pier-panorama.jpg");
+      background-image:
+        linear-gradient(155deg, rgba(8, 42, 101, .52), rgba(5, 27, 68, .80)),
+        -webkit-image-set(url("assets/img/pier-panorama.webp") type("image/webp"), url("assets/img/pier-panorama.jpg") type("image/jpeg"));
+      background-image:
+        linear-gradient(155deg, rgba(8, 42, 101, .52), rgba(5, 27, 68, .80)),
+        image-set(url("assets/img/pier-panorama.webp") type("image/webp"), url("assets/img/pier-panorama.jpg") type("image/jpeg"));
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       overflow: hidden;
     }
     .brand-col::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(480px 300px at 85% 110%, rgba(0, 127, 255, .45), transparent 70%);
+      background: radial-gradient(520px 320px at 80% 115%, rgba(0, 127, 255, .35), transparent 70%);
       pointer-events: none;
     }
-    /* The mark, reversed, sitting low in the panel as a watermark. */
-    .brand-art {
-      position: absolute;
-      right: -40px; bottom: -40px;
-      width: 300px; height: auto;
-      opacity: .22;
-      pointer-events: none;
-      z-index: 0;
+    .brand-col > * { position: relative; z-index: 1; }
+    /* The Republic twin-sign on a white plate, the panel's hero graphic. */
+    .brand-badge {
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin: 0 auto 22px;
+      max-width: 330px;
+      box-shadow: 0 20px 55px -20px rgba(0, 0, 0, .55);
     }
-    .brand-col > *:not(.brand-art) { position: relative; z-index: 1; }
-    .brand-logo { position: absolute; top: 36px; left: 40px; height: 26px; width: auto; }
-    .brand-col h1 {
+    .brand-badge img { display: block; width: 100%; height: auto; }
+    .brand-col p {
       position: relative;
-      font-family: var(--xyz-display);
-      font-size: 2.6rem;
-      font-weight: 700;
-      letter-spacing: -.02em;
-      margin: 0 0 14px;
+      color: rgba(255, 255, 255, .88);
+      font-size: 1.05rem;
+      margin: 0;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, .45);
     }
-    .brand-col h1::after {
-      content: "";
-      display: block;
-      width: 44px; height: 4px;
-      border-radius: 2px;
-      background: var(--lq-water);
-      margin-top: 14px;
-    }
-    .brand-col p { position: relative; color: rgba(255, 255, 255, .80); font-size: 1.05rem; margin: 0; }
     .brand-col .brand-foot {
-      position: absolute; left: 40px; bottom: 32px;
-      font-size: .78rem; color: var(--lq-blue-lt); opacity: .9; letter-spacing: .06em; text-transform: uppercase;
+      position: absolute; left: 0; right: 0; bottom: 28px;
+      font-size: .78rem; color: #fff; opacity: .85; letter-spacing: .06em; text-transform: uppercase;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, .5);
     }
     @media (min-width: 768px) { .brand-col { display: flex; flex-direction: column; justify-content: center; } }
 
@@ -378,11 +382,14 @@
     <div class="card-xyz">
 
       <div class="brand-col">
-        <img src="assets/brand/logo-swimmer-inline-white.svg" alt="LoveQuay" class="brand-logo">
-        <h1 data-tr="Welcome">Welcome.</h1>
+        <div class="brand-badge">
+          <picture>
+            <source srcset="assets/img/republic-sign.webp" type="image/webp">
+            <img src="assets/img/republic-sign.png" alt="LoveQuay Republic" width="900" height="546">
+          </picture>
+        </div>
         <p data-tr="Secure, private email — hosted in Canada.">Secure, private email — hosted in Canada.</p>
         <div class="brand-foot">LoveQuay Webmail</div>
-        <img src="assets/brand/logo-swimmer-reversed.svg" alt="" aria-hidden="true" class="brand-art">
       </div>
 
       <div class="form-col">
