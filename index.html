@@ -4,58 +4,75 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#FF3377" />
+  <meta name="theme-color" content="#082A65" />
   <title data-tr="Webmail Login">Webmail Login</title>
+
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" />
+  <link rel="icon" href="assets/brand/favicon-16.png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" />
 
   <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
   <link rel="stylesheet" href="assets/css/font-awesome.css" />
 
   <style>
-    /* Thexyz brand palette — thexyz.com/about/brand-assets
-       Primary Green #768B1F · Light Green #C9E082 · Pale Green #E5ECAB
-       Accent Orange #FC6700 · Pink #FF3377 */
+    /* LoveQuay brand palette — lovequay.com/brand.html
+       Quay Navy #082A65 · Basin Blue #0056B8 · Water Blue #007FFF
+       Blue-lt #5CA8FF · Sand #F4F1E6 · Sign Red #FE010F */
     :root {
-      --xyz-green: #768B1F;
-      --xyz-green-dark: #5E6F18;
-      --xyz-green-deep: #3F4A10;
-      --xyz-green-light: #C9E082;
-      --xyz-green-pale: #E5ECAB;
-      --xyz-orange: #FC6700;
-      --xyz-pink: #FF3377;
+      --lq-navy: #082A65;
+      --lq-navy-deep: #051B44;
+      --lq-basin: #0056B8;
+      --lq-water: #007FFF;
+      --lq-blue-lt: #5CA8FF;
+      --lq-blue-dk: #003E8A;
+      --lq-sand: #F4F1E6;
+      --lq-ink: #101B2D;
+      --lq-sign: #FE010F;
 
-      --xyz-pink-dark: #E01E62;
-
-      --xyz-bg: #FBF6F8;
+      --xyz-bg: #FBFAF5;
       --xyz-card: #ffffff;
-      --xyz-text: #1E1A1C;
-      --xyz-muted: #6E6468;
-      --xyz-border: #E6DCE1;
-      --xyz-input-bg: #FBF8F9;
-      --xyz-accent: var(--xyz-pink);
-      --xyz-accent-dark: var(--xyz-pink-dark);
-      --xyz-accent-ring: rgba(255, 51, 119, .22);
-      --xyz-danger-bg: #FFF4EC;
-      --xyz-danger-text: #C44F00;
-      --xyz-danger-border: #FFC9A3;
-      --xyz-brand-1: #1C1F10;
-      --xyz-brand-2: var(--xyz-green-deep);
-      --xyz-radius: 14px;
-      --xyz-shadow: 0 24px 60px -24px rgba(60, 20, 35, .35);
+      --xyz-text: var(--lq-ink);
+      --xyz-muted: #5A6A80;
+      --xyz-border: #E4E0D2;
+      --xyz-input-bg: #FAF8F1;
+      --xyz-accent: var(--lq-basin);
+      --xyz-accent-dark: var(--lq-blue-dk);
+      --xyz-accent-ring: rgba(0, 86, 184, .20);
+      --xyz-btn: var(--lq-navy);
+      --xyz-btn-hover: var(--lq-navy-deep);
+      --xyz-btn-text: #fff;
+      --xyz-danger-bg: #FDECEC;
+      --xyz-danger-text: #C8102E;
+      --xyz-danger-border: #F4C2C7;
+      --xyz-brand-1: var(--lq-navy);
+      --xyz-brand-2: var(--lq-navy-deep);
+      --xyz-radius: 18px;
+      --xyz-shadow: 0 24px 60px -24px rgba(8, 42, 101, .40);
+      --xyz-display: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --xyz-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --xyz-bg: #151013;
-        --xyz-card: #1E181B;
-        --xyz-text: #F3EDF0;
-        --xyz-muted: #A89CA2;
-        --xyz-border: #3A2F35;
-        --xyz-input-bg: #171215;
-        --xyz-accent: var(--xyz-pink);
-        --xyz-accent-dark: var(--xyz-pink-dark);
-        --xyz-accent-ring: rgba(255, 51, 119, .3);
-        --xyz-danger-bg: #2E1A0E;
-        --xyz-danger-text: #FF9A5C;
-        --xyz-danger-border: #7A3D14;
+        --xyz-bg: #0A1526;
+        --xyz-card: #0F1E36;
+        --xyz-text: #EAF1FB;
+        --xyz-muted: #9FB0C7;
+        --xyz-border: #22304B;
+        --xyz-input-bg: #0C1A30;
+        --xyz-accent: var(--lq-blue-lt);
+        --xyz-accent-dark: var(--lq-water);
+        --xyz-accent-ring: rgba(92, 168, 255, .28);
+        --xyz-btn: var(--lq-basin);
+        --xyz-btn-hover: var(--lq-water);
+        --xyz-btn-text: #fff;
+        --xyz-danger-bg: #2A1012;
+        --xyz-danger-text: #FF8A94;
+        --xyz-danger-border: #6B2A30;
         --xyz-shadow: 0 24px 60px -24px rgba(0, 0, 0, .8);
       }
     }
@@ -64,14 +81,14 @@
     html, body { height: 100%; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: var(--xyz-body);
       font-size: 16px;
       line-height: 1.5;
       color: var(--xyz-text);
       background: var(--xyz-bg);
       background-image:
-        radial-gradient(900px 500px at 10% -10%, rgba(255, 51, 119, .14), transparent 60%),
-        radial-gradient(700px 400px at 100% 110%, rgba(252, 103, 0, .10), transparent 60%);
+        radial-gradient(900px 500px at 10% -10%, rgba(0, 127, 255, .12), transparent 60%),
+        radial-gradient(700px 400px at 100% 110%, rgba(8, 42, 101, .10), transparent 60%);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -105,27 +122,33 @@
       display: none;
       color: #fff;
       padding: 48px 40px;
-      /* Photo panel: assets/img/brand-bg.png (the tinted mountain-lake shot).
-         The image already carries the green wash, so only a light dark gradient
-         is added for text legibility. */
+      /* The navy band from the main site, carrying the reversed swimmer.
+         No photo: the gradient and the mark do the work. */
       background:
-        linear-gradient(180deg, rgba(20, 24, 10, .15) 0%, rgba(20, 24, 10, .60) 100%),
-        url("assets/img/brand-bg.png") center / cover no-repeat,
-        var(--xyz-brand-1);
+        linear-gradient(160deg, var(--lq-navy) 0%, var(--lq-navy-deep) 100%);
       overflow: hidden;
     }
     .brand-col::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(420px 260px at 90% 105%, rgba(255, 51, 119, .30), transparent 70%);
+      background: radial-gradient(480px 300px at 85% 110%, rgba(0, 127, 255, .45), transparent 70%);
       pointer-events: none;
     }
-    .brand-col > * { position: relative; z-index: 1; }
-    .brand-col h1, .brand-col p { text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
-    .brand-logo { position: absolute; top: 36px; left: 40px; height: 30px; width: auto; }
+    /* The mark, reversed, sitting low in the panel as a watermark. */
+    .brand-art {
+      position: absolute;
+      right: -40px; bottom: -40px;
+      width: 300px; height: auto;
+      opacity: .22;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .brand-col > *:not(.brand-art) { position: relative; z-index: 1; }
+    .brand-logo { position: absolute; top: 36px; left: 40px; height: 26px; width: auto; }
     .brand-col h1 {
       position: relative;
+      font-family: var(--xyz-display);
       font-size: 2.6rem;
       font-weight: 700;
       letter-spacing: -.02em;
@@ -136,13 +159,13 @@
       display: block;
       width: 44px; height: 4px;
       border-radius: 2px;
-      background: var(--xyz-pink);
+      background: var(--lq-water);
       margin-top: 14px;
     }
-    .brand-col p { position: relative; color: rgba(255, 255, 255, .78); font-size: 1.05rem; margin: 0; }
+    .brand-col p { position: relative; color: rgba(255, 255, 255, .80); font-size: 1.05rem; margin: 0; }
     .brand-col .brand-foot {
       position: absolute; left: 40px; bottom: 32px;
-      font-size: .78rem; color: var(--xyz-pink); opacity: .85; letter-spacing: .06em; text-transform: uppercase;
+      font-size: .78rem; color: var(--lq-blue-lt); opacity: .9; letter-spacing: .06em; text-transform: uppercase;
     }
     @media (min-width: 768px) { .brand-col { display: flex; flex-direction: column; justify-content: center; } }
 
@@ -161,14 +184,14 @@
       border-radius: 50%;
       display: grid; place-items: center;
       background: var(--xyz-card);
-      box-shadow: 0 6px 18px rgba(60, 20, 35, .14), 0 0 0 3px rgba(255, 51, 119, .18);
+      box-shadow: 0 6px 18px rgba(8, 42, 101, .14), 0 0 0 3px rgba(0, 86, 184, .16);
       border: 1px solid var(--xyz-border);
       margin-bottom: 20px;
     }
-    .logo-img { width: 48px; height: 48px; border-radius: 12px; }
+    .logo-img { width: 50px; height: 50px; }
 
     .controls { width: 100%; max-width: 380px; }
-    .title { font-size: 1.6rem; font-weight: 700; letter-spacing: -.01em; text-align: center; margin: 0 0 6px; }
+    .title { font-family: var(--xyz-display); font-size: 1.6rem; font-weight: 700; letter-spacing: -.01em; text-align: center; margin: 0 0 6px; }
     .subtitle { text-align: center; color: var(--xyz-muted); margin: 0 0 22px; font-size: .95rem; }
 
     .alert-danger {
@@ -303,15 +326,15 @@
       width: 100%;
       height: 50px;
       border: 0;
-      border-radius: 10px;
-      background: var(--xyz-accent);
-      color: #fff;
+      border-radius: 12px;
+      background: var(--xyz-btn);
+      color: var(--xyz-btn-text);
       font-weight: 600;
       font-size: 1rem;
       letter-spacing: .01em;
       transition: background .15s, transform .05s;
     }
-    .btn-primary-xyz:hover { background: var(--xyz-accent-dark); color: #fff; }
+    .btn-primary-xyz:hover { background: var(--xyz-btn-hover); color: var(--xyz-btn-text); }
     .btn-primary-xyz:active { transform: translateY(1px); }
     .btn-primary-xyz:focus { box-shadow: 0 0 0 4px var(--xyz-accent-ring); outline: none; }
     .btn-primary-xyz[disabled] { opacity: .7; cursor: progress; }
@@ -355,15 +378,16 @@
     <div class="card-xyz">
 
       <div class="brand-col">
-        <img src="https://www.thexyz.com/images/svg/dark/main-logo-text-white.svg" alt="Thexyz" class="brand-logo">
+        <img src="assets/brand/logo-swimmer-inline-white.svg" alt="LoveQuay" class="brand-logo">
         <h1 data-tr="Welcome">Welcome.</h1>
         <p data-tr="Secure, private email — hosted in Canada.">Secure, private email — hosted in Canada.</p>
-        <div class="brand-foot">Thexyz Webmail</div>
+        <div class="brand-foot">LoveQuay Webmail</div>
+        <img src="assets/brand/logo-swimmer-reversed.svg" alt="" aria-hidden="true" class="brand-art">
       </div>
 
       <div class="form-col">
         <div class="logo-circle">
-          <img src="https://www.thexyz.com/images/icons/Icon-180.png" alt="Thexyz" class="logo-img">
+          <img src="assets/brand/logo-swimmer.svg" alt="LoveQuay" class="logo-img">
         </div>
 
         <div class="controls">
@@ -428,7 +452,7 @@
             <input type="hidden" name="password" value="">
           </form>
 
-          <div class="login-footer">© <span id="year"></span> Thexyz® is a registered trademark of Thexyz Inc.</div>
+          <div class="login-footer">© <span id="year"></span> LoveQuay · Webmail hosted by Thexyz</div>
         </div>
       </div>
 
